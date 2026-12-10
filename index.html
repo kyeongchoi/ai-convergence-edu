@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 융합교육 연구회</title>
+  <meta name="description" content="인공지능을 활용하여 수학, 과학 및 다양한 교과 지도를 연구하는 AI 융합교육 연구회 공식 웹사이트입니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- GAS 미연결 시 표시되는 데모 안내 배너 -->
+  <div id="demoBanner" class="demo-banner">
+    <strong>데모 모드</strong>로 실행 중입니다. <code>js/config.js</code>에 Google Apps Script 웹 앱 URL을 입력하면 구글 시트·드라이브와 실시간 연동됩니다.
+  </div>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">AI+</div>
+        <div class="brand-text">
+          AI 융합교육 연구회
+          <span>AI Convergence Education Research</span>
+        </div>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">연구회 소개</a>
+        <a href="#events">행사 일정</a>
+        <a href="#resources">자료실</a>
+        <a href="#geogebra">GeoGebra</a>
+        <a href="#contact">문의</a>
+        <a href="admin.html" class="nav-admin">관리자</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 히어로 -->
+  <section id="top" class="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="hero-badge">AI × 수학 · 과학 · 다교과 융합교육</div>
+        <h1>인공지능으로 여는<br />미래 교과 교육의 새로운 지평</h1>
+        <p>
+          AI 융합교육 연구회는 인공지능 기술을 수학, 과학을 비롯한 다양한 교과 지도에
+          창의적이고 효과적으로 접목하여 학생 중심의 탐구 수업을 연구·확산하는 교원·연구자 공동체입니다.
+        </p>
+        <div class="hero-actions">
+          <a href="#events" class="btn btn-primary">행사 일정 보기</a>
+          <a href="#resources" class="btn btn-ghost-white">수업 자료실</a>
+          <a href="#geogebra" class="btn btn-ghost-white">GeoGebra 바로가기</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>연구회 현황</h3>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-value" id="statEvents">-</div>
+            <div class="stat-label">게시된 행사 일정</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statResources">-</div>
+            <div class="stat-label">공유 수업 자료</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">수학·과학</div>
+            <div class="stat-label">중점 융합 교과</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">GeoGebra</div>
+            <div class="stat-label">동적 시각화 연계</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. 연구회 소개 -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">About Us</span>
+          <h2 class="section-title">연구회 소개</h2>
+          <p class="section-desc">
+            빠르게 변화하는 인공지능 시대에 맞춰 교과 본질의 깊이를 더하는 AI 융합 교수·학습 모델을 개발하고,
+            현장 교사들과 함께 수업 사례와 도구를 공유합니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="pillar-grid">
+        <article class="pillar-card">
+          <div class="pillar-icon blue">∑</div>
+          <h3>AI 기반 수학교육</h3>
+          <p>생성형 AI와 GeoGebra 등 동적 수학 소프트웨어를 결합하여 개념 시각화, 탐구 문제 해결, 맞춤형 피드백 수업을 연구합니다.</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-icon teal">⚛</div>
+          <h3>AI 기반 과학교육</h3>
+          <p>실험 데이터 분석, 모델링 및 시뮬레이션에 AI를 적용하여 학생 주도형 과학 탐구 역량을 기르는 지도안을 개발합니다.</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-icon indigo">✦</div>
+          <h3>다교과 AI 융합</h3>
+          <p>수학·과학을 넘어 정보, 인문, 사회, 예술 등 다양한 교과와 인공지능을 연결하는 프로젝트형 융합 수업을 설계합니다.</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-icon amber">◈</div>
+          <h3>세미나 및 자료 공유</h3>
+          <p>정기 학술 세미나, 교사 워크숍을 운영하고 현장 적용이 가능한 수업 지도안, 활동지, 평가 루브릭을 개방적으로 공유합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 관련 일정 게시 -->
+  <section id="events" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Schedule &amp; Events</span>
+          <h2 class="section-title">행사 및 연구 일정</h2>
+          <p class="section-desc">연구회 정기 세미나, 워크숍, 교사 연수 및 학술 행사 일정을 확인하실 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="eventFilters">
+          <button class="pill active" data-status="전체">전체</button>
+          <button class="pill" data-status="모집중">모집중</button>
+          <button class="pill" data-status="예정">예정</button>
+          <button class="pill" data-status="종료">종료</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="eventsContainer">
+        <div class="empty-state">일정을 불러오는 중입니다...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 관련 자료 게시 -->
+  <section id="resources" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Resources</span>
+          <h2 class="section-title">수업 및 연구 자료실</h2>
+          <p class="section-desc">교과별 AI 융합 수업 지도안, 활동지, GeoGebra 파일(.ggb) 및 발표 자료를 검색하고 다운로드하세요.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="resourceFilters">
+          <button class="pill active" data-subject="전체">전체</button>
+          <button class="pill" data-subject="수학">수학</button>
+          <button class="pill" data-subject="과학">과학</button>
+          <button class="pill" data-subject="융합">융합</button>
+          <button class="pill" data-subject="정보/AI">정보/AI</button>
+          <button class="pill" data-subject="기타">기타</button>
+        </div>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="resourceSearch" placeholder="제목, 태그, 내용 검색..." />
+        </div>
+      </div>
+
+      <div class="card-grid" id="resourcesContainer">
+        <div class="empty-state">자료를 불러오는 중입니다...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GeoGebra 연계 사이트 -->
+  <section id="geogebra" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Partner &amp; Tools</span>
+          <h2 class="section-title">GeoGebra 연계 사이트</h2>
+          <p class="section-desc">수학·과학 시각화 및 탐구 수업에 폭넓게 활용되는 GeoGebra 한국 사이트와 글로벌 공식 사이트입니다.</p>
+        </div>
+      </div>
+
+      <div class="geogebra-grid">
+        <article class="geogebra-card">
+          <div class="geogebra-header">
+            <div class="geogebra-logo">KR</div>
+            <div>
+              <h3>GeoGebra 한국 사이트</h3>
+              <div class="geogebra-url">http://www.geogebra.or.kr</div>
+            </div>
+          </div>
+          <p>
+            국내 수학교육 연구자 및 현장 교사들이 함께 운영하는 한국 GeoGebra 커뮤니티입니다.
+            한국어 매뉴얼, 국내 교육과정에 맞춘 수업 자료 및 연수 정보를 확인하실 수 있습니다.
+          </p>
+          <div>
+            <a href="http://www.geogebra.or.kr" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              GeoGebra 한국 사이트 방문 ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="geogebra-card">
+          <div class="geogebra-header">
+            <div class="geogebra-logo">GG</div>
+            <div>
+              <h3>GeoGebra 공식 사이트</h3>
+              <div class="geogebra-url">http://www.geogebra.org</div>
+            </div>
+          </div>
+          <p>
+            전 세계 수백만 명의 교사와 학생이 사용하는 GeoGebra 글로벌 공식 플랫폼입니다.
+            그래프 계산기, 3D 기하, CAS, 확률 계산기 및 방대한 인터랙티브 수업 애플릿을 무료로 이용할 수 있습니다.
+          </p>
+          <div>
+            <a href="http://www.geogebra.org" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              GeoGebra 공식 사이트 방문 ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 문의 -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-box">
+        <div>
+          <h2>연구회 가입 및 활동 문의</h2>
+          <p>세미나 참여, 공동 연구 제안, 자료 기고 등 궁금한 사항은 아래 이메일로 연락해 주세요.</p>
+        </div>
+        <div class="contact-actions">
+          <span class="email-chip" id="contactEmailText">kyeong@mokwon.ac.kr</span>
+          <a href="mailto:kyeong@mokwon.ac.kr" class="btn btn-primary">메일 보내기</a>
+          <button type="button" class="btn btn-outline" id="copyEmailBtn">이메일 복사</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>AI 융합교육 연구회</strong> · 문의: <a href="mailto:kyeong@mokwon.ac.kr">kyeong@mokwon.ac.kr</a>
+      </div>
+      <div class="footer-links">
+        <a href="http://www.geogebra.or.kr" target="_blank" rel="noopener noreferrer">GeoGebra 한국</a>
+        <a href="http://www.geogebra.org" target="_blank" rel="noopener noreferrer">GeoGebra 공식</a>
+        <a href="admin.html">관리자 페이지</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 일정 상세 모달 -->
+  <div class="modal-backdrop" id="eventModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div style="display:flex; gap:8px; margin-bottom:8px;" id="modalBadges"></div>
+          <h3 id="modalTitle" style="font-size:1.25rem; font-weight:800;"></h3>
+        </div>
+        <button class="modal-close" id="closeModalBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta-list" id="modalMeta"></div>
+        <p id="modalDetails"></p>
+      </div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- 토스트 -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

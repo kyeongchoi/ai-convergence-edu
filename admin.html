@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>관리자 페이지 | AI 융합교육 연구회</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="demoBanner" class="demo-banner">
+    <strong>데모 모드</strong> (테스트 비밀번호: <code>demo1234</code>) — 변경 사항은 현재 브라우저에만 저장됩니다.
+  </div>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">AI+</div>
+        <div class="brand-text">
+          AI 융합교육 연구회 · 관리자
+          <span>Admin Management Console</span>
+        </div>
+      </a>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a href="index.html" class="btn btn-outline btn-sm">웹사이트 보기 ↗</a>
+        <button type="button" id="logoutBtn" class="btn btn-danger btn-sm" style="display:none;">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 로그인 영역 -->
+  <main id="loginSection" class="admin-login-wrap">
+    <div class="login-card">
+      <h1>운영진 로그인</h1>
+      <p>행사 일정 및 수업 자료를 관리하려면 관리자 비밀번호를 입력하세요.</p>
+
+      <div id="loginDemoHint" class="alert alert-info">
+        현재 <strong>데모 모드</strong>입니다. 비밀번호 <code>demo1234</code>로 바로 체험하실 수 있습니다.
+      </div>
+      <div id="loginError" class="alert alert-error"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminPassword">관리자 비밀번호</label>
+          <input type="password" id="adminPassword" placeholder="비밀번호를 입력하세요" required autocomplete="current-password" />
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%;">로그인</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- 관리자 대시보드 -->
+  <main id="dashboardSection" class="admin-layout" style="display:none;">
+    <div class="container">
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab active" data-tab="events">행사 일정 관리</button>
+        <button type="button" class="admin-tab" data-tab="resources">자료실 관리</button>
+      </div>
+
+      <!-- 탭 1: 일정 관리 -->
+      <section id="tab-events" class="admin-grid">
+        <div class="panel">
+          <h2>
+            <span id="eventFormTitle">새 일정 등록</span>
+            <button type="button" id="eventResetBtn" class="btn btn-outline btn-sm" style="display:none;">신규 작성</button>
+          </h2>
+          <form id="eventForm">
+            <input type="hidden" id="evtId" />
+            <div class="form-group">
+              <label for="evtTitle">행사 제목 *</label>
+              <input type="text" id="evtTitle" required placeholder="예: 2026 AI 수학·과학 융합 수업 워크숍" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="evtCategory">구분</label>
+                <select id="evtCategory">
+                  <option value="세미나">세미나</option>
+                  <option value="워크숍">워크숍</option>
+                  <option value="연수">연수</option>
+                  <option value="학술대회">학술대회</option>
+                  <option value="정기모임">정기모임</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="evtStatus">상태</label>
+                <select id="evtStatus">
+                  <option value="모집중">모집중</option>
+                  <option value="예정">예정</option>
+                  <option value="종료">종료</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="evtStartDate">시작일 *</label>
+                <input type="date" id="evtStartDate" required />
+              </div>
+              <div class="form-group">
+                <label for="evtEndDate">종료일</label>
+                <input type="date" id="evtEndDate" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="evtTime">시간</label>
+              <input type="text" id="evtTime" placeholder="예: 14:00 - 17:00" />
+            </div>
+            <div class="form-group">
+              <label for="evtLocation">장소</label>
+              <input type="text" id="evtLocation" placeholder="예: 목원대학교 사범대학 / 온라인(Zoom)" />
+            </div>
+            <div class="form-group">
+              <label for="evtSummary">한 줄 요약</label>
+              <input type="text" id="evtSummary" placeholder="목록 카드에 표시될 간단한 소개" />
+            </div>
+            <div class="form-group">
+              <label for="evtDetails">상세 안내</label>
+              <textarea id="evtDetails" rows="4" placeholder="상세 프로그램, 대상, 준비물 등을 입력하세요."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="evtRegisterUrl">참가 신청 링크 (선택)</label>
+              <input type="url" id="evtRegisterUrl" placeholder="https://forms.gle/..." />
+            </div>
+            <button type="submit" id="eventSubmitBtn" class="btn btn-primary" style="width:100%;">일정 저장</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>등록된 일정 목록 <span id="eventCountBadge" class="badge badge-blue">0건</span></h2>
+          <div id="adminEventsList" class="admin-list">
+            <div class="empty-state">불러오는 중...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 탭 2: 자료실 관리 -->
+      <section id="tab-resources" class="admin-grid" style="display:none;">
+        <div class="panel">
+          <h2>
+            <span id="resourceFormTitle">새 자료 등록</span>
+            <button type="button" id="resourceResetBtn" class="btn btn-outline btn-sm" style="display:none;">신규 작성</button>
+          </h2>
+          <form id="resourceForm">
+            <input type="hidden" id="resId" />
+            <input type="hidden" id="resFileId" />
+            <input type="hidden" id="resFileName" />
+
+            <div class="form-group">
+              <label for="resTitle">자료 제목 *</label>
+              <input type="text" id="resTitle" required placeholder="예: GeoGebra 활용 미적분 탐구 활동지" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="resSubject">교과 분류</label>
+                <select id="resSubject">
+                  <option value="수학">수학</option>
+                  <option value="과학">과학</option>
+                  <option value="융합">융합</option>
+                  <option value="정보/AI">정보/AI</option>
+                  <option value="기타">기타</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="resAuthor">작성자</label>
+                <input type="text" id="resAuthor" value="AI 융합교육 연구회" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="resDescription">자료 설명</label>
+              <textarea id="resDescription" rows="3" placeholder="수업 대상, 활용 방법 등을 입력하세요."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="resTags">태그 (쉼표로 구분)</label>
+              <input type="text" id="resTags" placeholder="예: GeoGebra, 미적분, AI프롬프트" />
+            </div>
+            <div class="form-group">
+              <label for="resFile">파일 직접 업로드 (Google Drive 자동 저장)</label>
+              <input type="file" id="resFile" />
+              <div class="form-hint">PDF, PPTX, HWP, DOCX, .ggb(GeoGebra) 등 최대 15MB까지 업로드 가능합니다.</div>
+            </div>
+            <div class="form-group">
+              <label for="resFileUrl">또는 외부 자료 링크 URL</label>
+              <input type="url" id="resFileUrl" placeholder="https://www.geogebra.org/... 또는 드라이브 공유 링크" />
+              <div class="form-hint">파일을 직접 올리지 않고 외부 링크만 연결할 때 입력합니다.</div>
+            </div>
+            <button type="submit" id="resourceSubmitBtn" class="btn btn-primary" style="width:100%;">자료 저장</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>등록된 자료 목록 <span id="resourceCountBadge" class="badge badge-indigo">0건</span></h2>
+          <div id="adminResourcesList" class="admin-list">
+            <div class="empty-state">불러오는 중...</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
