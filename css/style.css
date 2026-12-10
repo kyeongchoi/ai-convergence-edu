@@ -455,41 +455,6 @@ img {
   color: var(--text-muted);
 }
 
-.org-info-bar {
-  margin-top: 28px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 20px 26px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  box-shadow: var(--shadow-sm);
-}
-
-.org-info-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.94rem;
-}
-
-.org-info-label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--primary);
-  background: var(--primary-soft);
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-
-.org-info-value {
-  font-weight: 600;
-  color: var(--text);
-}
-
 /* ===========================
  * 필터 바 & 검색
  * =========================== */
